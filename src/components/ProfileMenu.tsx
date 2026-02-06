@@ -9,12 +9,22 @@ const ProfileMenu = () => {
   const { theme, setTheme } = useTheme()
   const { streakData, getStats } = useRoadmap()
   const stats = getStats()
-  
+
   const [showMenu, setShowMenu] = useState(false)
   const [activeModal, setActiveModal] = useState<'profile' | 'password' | 'stats' | null>(null)
   const [mounted, setMounted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+
+  // Loading state for user profile
+  const [profileLoaded, setProfileLoaded] = useState(false)
+
+  useEffect(() => {
+    // Profile is considered loaded if niatId or email is present
+    if (user.niatId || user.email) {
+      setProfileLoaded(true)
+    }
+  }, [user.niatId, user.email])
 
   // Ensure component is mounted before using portal
   useEffect(() => {
@@ -152,7 +162,9 @@ const ProfileMenu = () => {
           onClick={() => setShowMenu(!showMenu)}
           className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-semibold overflow-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         >
-          {user.profilePic ? (
+          {!profileLoaded ? (
+            <div className="w-full h-full bg-gray-300 animate-pulse rounded-xl" />
+          ) : user.profilePic ? (
             <img src={user.profilePic} alt="Profile" className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">

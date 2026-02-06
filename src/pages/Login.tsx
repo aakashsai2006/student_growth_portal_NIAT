@@ -49,6 +49,8 @@ const Login = () => {
     try {
       await authAPI.login(formData.niatId, formData.password)
       navigate('/dashboard')
+      // Auto reload after login
+      window.location.reload()
     } catch (error: any) {
       setErrors({ ...errors, general: error.message || 'Login failed. Please try again.' })
     } finally {
