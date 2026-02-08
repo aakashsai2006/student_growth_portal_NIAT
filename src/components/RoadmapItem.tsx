@@ -165,11 +165,7 @@ const RoadmapItem = ({
         </div>
       </Card>
 
-      <Confetti
-        isActive={showConfetti}
-        duration={5000}
-        onComplete={() => setShowConfetti(false)}
-      />
+      {/* Confetti animation removed */}
     </>
   )
 }

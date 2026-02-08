@@ -205,12 +205,12 @@ const QuizModal = ({ isOpen, topicName, onPass, onClose }: QuizModalProps) => {
               <h2 className={`text-2xl font-bold mb-2 ${
                 passed ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
               }`}>
-                {passed ? 'Congratulations! 🎉' : 'Keep Learning! 📚'}
+                {passed ? 'Keep Learning!' : 'Keep Learning! 📚'}
               </h2>
               
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 You got <span className="font-bold">{correctCount}</span> out of <span className="font-bold">{questions.length}</span> correct
-                {passed ? '. Topic completed!' : '. You need at least 3 correct answers.'}
+                {passed ? '' : '. You need at least 3 correct answers.'}
               </p>
 
               {/* Score breakdown */}
