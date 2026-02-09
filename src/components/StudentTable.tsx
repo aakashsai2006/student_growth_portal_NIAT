@@ -19,7 +19,7 @@ interface StudentTableProps {
   onShowAllChange: (showAll: boolean) => void
 }
 
-const API_URL = 'http://localhost:5001/api'
+const API_URL = 'https://student-growth-portal-backend.onrender.com/api'
 
 const StudentTable = ({ section, showAll, onShowAllChange }: StudentTableProps) => {
   const [searchTerm, setSearchTerm] = useState('')

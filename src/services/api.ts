@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5001/api';
+const API_URL = 'https://student-growth-portal-backend.onrender.com/api';
 
 // Helper to get auth token
 const getToken = () => localStorage.getItem('nxtwave_token');

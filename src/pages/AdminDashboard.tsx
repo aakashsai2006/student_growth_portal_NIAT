@@ -8,7 +8,7 @@ import PerformerCard from '../components/PerformerCard'
 import StreakCard from '../components/StreakCard'
 import { approvalsAPI } from '../services/api'
 
-const API_URL = 'http://localhost:5001/api'
+const API_URL = 'https://student-growth-portal-backend.onrender.com/api'
 
 interface Stats {
   totalStudents: number
